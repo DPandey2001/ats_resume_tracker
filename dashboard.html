@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Tracker Pro - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.21/build/spline-viewer.js"></script>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <!-- 3D Background Animation -->
+    <!-- <div class="spline-background">
+        <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+    </div> -->
+
+    <!-- Animated Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <div class="container">
+        <section id="dashboard" style="margin-top: 90px;">
+            <!-- Hero Section with 3D Elements -->
+            <header class="hero-header">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="gradient-text">ATS Resume Tracker</span>
+                            <!-- <span class="pro-badge">PRO</span> -->
+                        </h1>
+                        <p class="hero-subtitle">AI-Powered Resume Analysis with Advanced Matching Technology</p>
+                        <div class="hero-stats"
+                            style="display: flex; gap: 2rem; flex-wrap: nowrap; justify-content: center; margin-bottom: 3rem; width: 100%; overflow-x: auto;">
+                            <div class="stat-pill"
+                                style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                                <div
+                                    style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">
+                                    📄</div>
+                                <span class="stat-number"
+                                    style="font-size: 1.75rem; font-weight: 700; color: 637ceb;">2,847</span></br>
+                                <span class="stat-label" style="color: #a3a3ff;">Total Resumes Analyzed</span>
+                                <div style="color: #4ade80; font-size: 0.875rem;">+12% from last month</div>
+                            </div>
+                            <div class="stat-pill"
+                                style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                                <div
+                                    style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">
+                                    👥</div>
+                                <span class="stat-number"
+                                    style="font-size: 1.75rem; font-weight: 700; color: 637ceb;">24</span></br>
+                                <span class="stat-label" style="color: #a3a3ff;">Active Job Postings</span>
+                                <div style="color: #4ade80; font-size: 0.875rem;">+5% from last month</div>
+                            </div>
+                            <div class="stat-pill"
+                                style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                                <div
+                                    style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">
+                                    📈</div>
+                                <span class="stat-number"
+                                    style="font-size: 1.75rem; font-weight: 700; color: 637ceb;">68%</span></br>
+                                <span class="stat-label" style="color: #a3a3ff;">Average Match Rate</span>
+                                <div style="color: #4ade80; font-size: 0.875rem;">+8% from last month</div>
+                            </div>
+                            <div class="stat-pill"
+                                style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem 2rem; min-width: 180px; text-align: center; position: relative;">
+                                <div
+                                    style="position: absolute; top: rem; right: 1rem; font-size: 1.5rem; color: #a3a3ff;">
+                                    ⏱️</div>
+                                <span class="stat-number"
+                                    style="font-size: 1.75rem; font-weight: 700; color: 637ceb;">1.2s</span></br>
+                                <span class="stat-label" style="color: #a3a3ff;">Processing Time</span>
+                                <div style="color: #ef4444; font-size: 0.875rem;">-15% from last month</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem; margin-left: 400px;">
+                            <button id="startBulkAnalysisBtn" class="btn-primary" style="cursor:pointer;">Start Bulk
+                                Analysis</button>
+                            <button id="checkSingleResumeBtn" class="btn-secondary" style="cursor:pointer;">Check Single
+                                Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </section>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="script.js"></script>
+    <script>
+        includeHTML();
+    </script>
+</body>
+
+</html>

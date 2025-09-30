@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATS Resume Tracker Pro - HR Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.21/build/spline-viewer.js"></script>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="container my-4" style="margin-top: 90px;">
+        <div class="dashboard-header">
+            <h2 class="mb-0">Candidate Management</h2>
+            <p class="mb-0">Filter and review applications</p>
+        </div>
+
+        <div class="filter-section glass-card" style="padding: 1rem; margin-top: 1rem;">
+            <h4 class="mb-3">Filter Candidates</h4>
+            <div class="row" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <div class="col-md-6" style="flex: 1;">
+                    <h5>Roles</h5>
+                    <div>
+                        <label><input type="checkbox" class="role-filter" value="Software Engineer" /> Software Engineer</label><br />
+                        <label><input type="checkbox" class="role-filter" value="Data Scientist" /> Data Scientist</label><br />
+                        <label><input type="checkbox" class="role-filter" value="Product Manager" /> Product Manager</label><br />
+                        <label><input type="checkbox" class="role-filter" value="UX Designer" /> UX Designer</label><br />
+                        <label><input type="checkbox" class="role-filter" value="DevOps Engineer" /> DevOps Engineer</label><br />
+                        <label><input type="checkbox" class="role-filter" value="Marketing Specialist" /> Marketing Specialist</label>
+                    </div>
+                </div>
+                <div class="col-md-6" style="flex: 1;">
+                    <h5>Designations</h5>
+                    <div>
+                        <label><input type="checkbox" class="designation-filter" value="Junior" /> Junior</label><br />
+                        <label><input type="checkbox" class="designation-filter" value="Mid-Level" /> Mid-Level</label><br />
+                        <label><input type="checkbox" class="designation-filter" value="Senior" /> Senior</label><br />
+                        <label><input type="checkbox" class="designation-filter" value="Lead" /> Lead</label><br />
+                        <label><input type="checkbox" class="designation-filter" value="Manager" /> Manager</label>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <button id="applyFiltersBtn" class="btn-primary" style="cursor:pointer;">Apply Filters</button>
+                <button id="resetFiltersBtn" class="btn-secondary" style="cursor:pointer;">Reset</button>
+            </div>
+        </div>
+
+        <div class="table-container glass-card" style="margin-top: 1rem; padding: 1rem;">
+            <h4 class="mb-3">Candidate Applications</h4>
+            <div style="overflow-x: auto;">
+                <table class="table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: var(--color-primary); color: white;">
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Name</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Projects</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Location</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Experience</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Role</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Designation</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Match %</th>
+                            <th style="padding: 0.5rem; border: 1px solid #ddd;">Resume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidateTableBody">
+                        <!-- Candidate rows will be inserted here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="resumeCount" style="margin-top: 1rem; font-weight: 600; color: var(--color-primary);">
+                Resumes Checked: 0
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+
+    <script src="script.js"></script>
+    <script>
+        includeHTML();
+    </script>
+</body>
+
+</html>
